@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OForge
+GenericName=Mask Wordlist & Policy Checker
+Comment=Mask wordlist generator & policy checker — Hashcat-style masks, custom charsets, rule engine, keyspace estimate, bloom-filter dedup, batch and CLI
+Exec=x-terminal-emulator -e bash -c "OForge; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OPass;
+Keywords=OForge;owlsec;wordlist;mask;hashcat;charset;rules;password;policy;
+StartupNotify=true

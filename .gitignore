@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OForge output (wordlists / config / log)
+/oforge_output/
+
+# compiled binary
+OForge
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

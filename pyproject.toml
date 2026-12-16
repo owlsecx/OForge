@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oforge"
+version = "1.0"
+description = "Mask wordlist generator & policy checker — targeted wordlists from Hashcat-style mask patterns with custom charsets and a rule engine, keyspace size & time estimates, multi-mask batch, bloom-filter dedup, buffered streaming output, a mask analyser and a password-policy checker"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["wordlist", "mask", "hashcat", "charset", "rules", "password", "policy", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OForge = "oforge.entry_point:main"
+
+[tool.setuptools]
+packages = ["oforge"]
