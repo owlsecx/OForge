@@ -19,8 +19,7 @@ Hashcat-style masks · custom charsets · rule engine · keyspace estimate · bl
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Generate wordlists only for
-> engagements you are permitted to run.
+> ⚠️ **AUTHORISED USE ONLY** — Generate wordlists only for engagements you are permitted to run. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -56,6 +55,12 @@ before it runs.
 - **Password-policy** coverage report
 - Config persistence, signal handling
 - Interactive menu-driven TUI and a full non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
