@@ -8,7 +8,7 @@ version = "1.0"
 description = "Mask wordlist generator & policy checker — targeted wordlists from Hashcat-style mask patterns with custom charsets and a rule engine, keyspace size & time estimates, multi-mask batch, bloom-filter dedup, buffered streaming output, a mask analyser and a password-policy checker"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["wordlist", "mask", "hashcat", "charset", "rules", "password", "policy", "owlsec"]
 classifiers = [
