@@ -14,6 +14,7 @@ from .charsets import CUSTOM
 from .config import REPORT_DIR, SAFE_COMBO_HARD, _WRITE_BUF
 from .generator_core import generate
 from .mask_parser import _mask_valid, parse_mask
+from .policygen import _mask_keyspace, policygen
 from .stats_helpers import _estimate, _fmt_time, _human_count, _human_size
 
 # ═══════════════════════════════════════════════════════════════
@@ -38,6 +39,17 @@ examples:
     grp.add_argument("--mask",    metavar="MASK",    help="single mask pattern")
     grp.add_argument("--batch",   metavar="FILE",    help="file of masks (one per line)")
     grp.add_argument("--analyse", metavar="MASK",    help="analyse mask and exit")
+    grp.add_argument("--policygen", action="store_true",
+                     help="generate masks that satisfy a password-complexity policy")
+
+    # policygen policy (used only with --policygen)
+    p.add_argument("--pg-minlen",      metavar="N", type=int, default=8, help="min password length (policygen)")
+    p.add_argument("--pg-maxlen",      metavar="N", type=int, default=8, help="max password length (policygen)")
+    p.add_argument("--pg-min-lower",   metavar="N", type=int, default=0, help="min lowercase chars")
+    p.add_argument("--pg-min-upper",   metavar="N", type=int, default=0, help="min uppercase chars")
+    p.add_argument("--pg-min-digit",   metavar="N", type=int, default=0, help="min digits")
+    p.add_argument("--pg-min-special", metavar="N", type=int, default=0, help="min special chars")
+    p.add_argument("--pg-max-masks",   metavar="N", type=int, default=100000, help="cap number of masks emitted")
 
     p.add_argument("--output",  metavar="FILE",   default="",
                    help="output file (default: auto-named in oforge_output/)")
@@ -85,6 +97,42 @@ def _cli_main(args: argparse.Namespace) -> int:
         print(f"file_size   : {_human_size(est['file_size'])}")
         print(f"entropy     : {entropy_bits:.1f} bits")
         print(f"est_time    : {_fmt_time(est['est_secs'])}")
+        return 0
+
+    # ── Policygen ────────────────────────────────────────────────
+    if args.policygen:
+        mins = {
+            "lower":   args.pg_min_lower,
+            "upper":   args.pg_min_upper,
+            "digit":   args.pg_min_digit,
+            "special": args.pg_min_special,
+        }
+        if args.pg_minlen < 1 or args.pg_maxlen < args.pg_minlen:
+            print("[✘] Need 1 <= --pg-minlen <= --pg-maxlen.", file=sys.stderr)
+            return 1
+        req = sum(mins.values())
+        if req > args.pg_maxlen:
+            print(f"[✘] Policy needs at least {req} chars but --pg-maxlen is {args.pg_maxlen}.",
+                  file=sys.stderr)
+            return 1
+        try:
+            masks, truncated = policygen(args.pg_minlen, args.pg_maxlen, mins,
+                                         max_masks=args.pg_max_masks)
+        except ValueError as exc:
+            print(f"[✘] {exc}", file=sys.stderr)
+            return 1
+        if not masks:
+            print("[✘] No masks satisfy that policy.", file=sys.stderr)
+            return 1
+        total_ks = sum(_mask_keyspace(m) for m in masks)
+        if args.output:
+            Path(args.output).parent.mkdir(exist_ok=True, parents=True)
+            Path(args.output).write_text("\n".join(masks) + "\n", encoding="utf-8")
+            print(f"[✔] {len(masks):,} policy mask(s) → {args.output}")
+        else:
+            print("\n".join(masks))
+        print(f"[*] masks={len(masks):,}  total_keyspace={_human_count(total_ks)}"
+              + ("  (truncated)" if truncated else ""), file=sys.stderr)
         return 0
 
     # ── Single mask ──────────────────────────────────────────────

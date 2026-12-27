@@ -13,6 +13,7 @@ from .charsets import CUSTOM
 from .colour_design_system import C, SEP, _warn, clear, color
 from .config import DEV, SITE
 from .help_policy import action_policy_check, show_help
+from .policygen import action_policygen
 
 # ═══════════════════════════════════════════════════════════════
 # MAIN MENU
@@ -39,6 +40,7 @@ def main_menu() -> None:
             ("4", "Rule Preview",  "test rules on a base word"),
             ("5", "Analyse Mask",  "entropy & complexity breakdown"),
             ("6", "Policy Check",  "defensive password-policy coverage report"),
+            ("7", "Policygen",     "masks that satisfy a complexity policy"),
         ]
         for key, name, desc in items:
             print(
@@ -67,6 +69,7 @@ def main_menu() -> None:
         elif choice == "4": action_rules()
         elif choice == "5": action_analyse()
         elif choice == "6": action_policy_check()
+        elif choice == "7": action_policygen()
         elif choice == "H": show_help()
         elif choice in ("X", "Q", "0"):
             clear()

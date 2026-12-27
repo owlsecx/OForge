@@ -1,21 +1,17 @@
 <h1 align="center">🦉 OForge</h1>
 
 <p align="center"><b>Mask Wordlist &amp; Policy Checker</b><br/>
-Hashcat-style masks · custom charsets · rule engine · keyspace estimate · bloom dedup · batch</p>
+Hashcat-style masks · custom charsets · rule engine · keyspace estimate · bloom dedup · batch · policygen</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
   <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OPass"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center">
-  <a href="https://github.com/owlsecx/OForge/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
-  <a href="https://owlsec.org"><b>owlsec.org</b></a>
-</p>
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
@@ -52,15 +48,10 @@ before it runs.
 - **Bloom-filter dedup** (memory-efficient), buffered streaming output
 - **Batch** generation from a file of masks
 - **Analyse** a mask (keyspace / charset breakdown) without generating
+- **Policygen** — generate only the masks that satisfy a complexity policy (`--policygen` with `--pg-minlen` / `--pg-maxlen` / `--pg-min-lower` / `--pg-min-upper` / `--pg-min-digit` / `--pg-min-special`)
 - **Password-policy** coverage report
 - Config persistence, signal handling
 - Interactive menu-driven TUI and a full non-interactive CLI
-
-## ⚙️ Requirements
-
-- **Linux**
-- Prebuilt binary: nothing else needed
-- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
@@ -80,6 +71,7 @@ OForge --mask '?d?d?d?d' --rules leet,append_num --limit 10000
 OForge --custom1 'abc' --mask '?1?1?d' --output out.txt
 OForge --batch masks.txt --dedup bloom
 OForge --analyse '?u?l?l?l?d?d?s'                     # keyspace only
+OForge --policygen --pg-minlen 8 --pg-maxlen 10 --pg-min-digit 1 --pg-min-special 1
 OForge --policy                                       # policy coverage report
 ```
 
