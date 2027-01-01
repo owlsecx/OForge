@@ -63,6 +63,7 @@ examples:
     p.add_argument("--custom2", metavar="CHARS",  default="", help="custom charset ?2")
     p.add_argument("--custom3", metavar="CHARS",  default="", help="custom charset ?3")
     p.add_argument("--custom4", metavar="CHARS",  default="", help="custom charset ?4")
+    p.add_argument("-V", "--version", action="version", version="OForge 2.0.0")
     p.add_argument("--policy", action="store_true", help="run password-policy coverage report")
     return p
 

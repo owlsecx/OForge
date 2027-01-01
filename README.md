@@ -8,10 +8,14 @@ Hashcat-style masks · custom charsets · rule engine · keyspace estimate · bl
   <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OPass"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
   <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
+<p align="center">
+  <a href="https://github.com/owlsecx/OForge/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
@@ -52,6 +56,12 @@ before it runs.
 - **Password-policy** coverage report
 - Config persistence, signal handling
 - Interactive menu-driven TUI and a full non-interactive CLI
+
+## ⚙️ Requirements
+
+- **OS:** Linux (Debian / Owl OS / Ubuntu / Kali / Arch)
+- **Python:** 3.8+
+- **Dependencies:** Python standard library only (no external pip packages required)
 
 ## 📥 Install
 
